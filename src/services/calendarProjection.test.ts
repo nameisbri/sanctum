@@ -117,8 +117,6 @@ describe('getNextWorkoutDay', () => {
         makeLog({ dayNumber: 2, cycle: 2 }),
         makeLog({ dayNumber: 3, cycle: 2 }),
         makeLog({ dayNumber: 4, cycle: 2 }),
-        makeLog({ dayNumber: 5, cycle: 2 }),
-        makeLog({ dayNumber: 6, cycle: 2 }),
       ],
     });
     expect(getNextWorkoutDay(progress)).toEqual({ dayNumber: 1, cycle: 3 });
