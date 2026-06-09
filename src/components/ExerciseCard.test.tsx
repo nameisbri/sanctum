@@ -304,5 +304,33 @@ describe('ExerciseCard', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Save' }));
       expect(onSetMachineSetting).toHaveBeenCalledWith('pad low');
     });
+
+    it('discards changes when Cancel is clicked', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4', onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('Setup: seat 4'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, ' edited');
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      expect(onSetMachineSetting).not.toHaveBeenCalled();
+    });
+
+    it('saves on Enter key', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('+ Add setup'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, 'level 7{Enter}');
+      expect(onSetMachineSetting).toHaveBeenCalledWith('level 7');
+    });
+
+    it('discards on Escape key', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4', onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('Setup: seat 4'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, ' edited{Escape}');
+      expect(onSetMachineSetting).not.toHaveBeenCalled();
+    });
   });
 });

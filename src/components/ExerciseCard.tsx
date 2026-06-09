@@ -111,7 +111,7 @@ export const ExerciseCard = memo(function ExerciseCard({
             </span>
             {!isExpanded && machineSetting && (
               <span className="text-xs text-sanctum-500 flex items-center gap-1 truncate" title={`Setup: ${machineSetting}`}>
-                <Settings size={10} className="flex-shrink-0" />
+                <Settings size={10} className="flex-shrink-0" aria-hidden="true" />
                 <span className="truncate">{machineSetting}</span>
               </span>
             )}
@@ -370,13 +370,13 @@ function MachineSetupRow({ setting, onSave, exerciseName }: MachineSetupRowProps
   const [draft, setDraft] = useState(setting);
 
   const startEdit = () => { setDraft(setting); setEditing(true); };
-  const commit = () => { onSave(draft); setEditing(false); };
+  const commit = () => { onSave(draft.trim()); setEditing(false); };
   const cancel = () => { setDraft(setting); setEditing(false); };
 
   if (editing) {
     return (
       <div className="mb-4 flex items-center gap-2">
-        <Settings size={14} className="text-sanctum-500 flex-shrink-0" />
+        <Settings size={14} className="text-sanctum-500 flex-shrink-0" aria-hidden="true" />
         <input
           type="text"
           value={draft}
@@ -412,7 +412,7 @@ function MachineSetupRow({ setting, onSave, exerciseName }: MachineSetupRowProps
       className="mb-4 flex items-center gap-2 text-xs min-h-[44px] py-2 w-full text-left transition-colors hover:text-sanctum-300"
       aria-label={`Edit machine setup for ${exerciseName}`}
     >
-      <Settings size={14} className="text-sanctum-500 flex-shrink-0" />
+      <Settings size={14} className="text-sanctum-500 flex-shrink-0" aria-hidden="true" />
       {setting ? (
         <span className="font-mono text-sanctum-300 truncate">Setup: {setting}</span>
       ) : (
