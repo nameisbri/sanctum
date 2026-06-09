@@ -426,6 +426,8 @@ export function Workout() {
                   : null
               }
               onRestDismiss={handleRestDismiss}
+              machineSetting=""
+              onSetMachineSetting={() => {}}
             />
           );
         })}

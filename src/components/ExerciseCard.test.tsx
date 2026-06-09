@@ -46,6 +46,8 @@ function createDefaultProps(overrides: Partial<Parameters<typeof ExerciseCard>[0
     onReplaceExercise: vi.fn(),
     lastExerciseData: null,
     previousWorkout: null,
+    machineSetting: '',
+    onSetMachineSetting: vi.fn(),
     ...overrides,
   };
 }
@@ -274,6 +276,33 @@ describe('ExerciseCard', () => {
       expect(
         screen.getByText('Incline Barbell Press → Dumbbell Press')
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('machine setup', () => {
+    it('shows "+ Add setup" when no setting and expanded', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true })} />);
+      expect(screen.getByText('+ Add setup')).toBeInTheDocument();
+    });
+
+    it('shows the saved setting when expanded', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4 · back 2' })} />);
+      expect(screen.getByText('Setup: seat 4 · back 2')).toBeInTheDocument();
+    });
+
+    it('shows a collapsed indicator when a setting exists', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: false, machineSetting: 'seat 4' })} />);
+      expect(screen.getByText('seat 4')).toBeInTheDocument();
+    });
+
+    it('saves an edited setting', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('+ Add setup'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, 'pad low');
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(onSetMachineSetting).toHaveBeenCalledWith('pad low');
     });
   });
 });
