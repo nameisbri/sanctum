@@ -34,10 +34,10 @@ describe('CalendarDayCell', () => {
   it('renders day abbreviation for projected cell', () => {
     const cell = makeCell({
       type: 'projected',
-      workout: { dayNumber: 1, dayName: 'Pull', cycle: 1 },
+      workout: { dayNumber: 1, dayName: 'Upper', cycle: 1 },
     });
     render(<CalendarDayCell cell={cell} onTap={vi.fn()} />);
-    expect(screen.getByText('Pull')).toBeInTheDocument();
+    expect(screen.getByText('Uppe')).toBeInTheDocument();
   });
 
   it('calls onTap for past-completed cells', async () => {

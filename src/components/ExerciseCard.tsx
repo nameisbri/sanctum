@@ -1,5 +1,5 @@
 import { useState, memo } from 'react';
-import { ChevronDown, ChevronUp, MessageSquare } from 'lucide-react';
+import { ChevronDown, ChevronUp, MessageSquare, Settings } from 'lucide-react';
 import { Exercise, ExerciseLog, SetLog, WorkoutLog } from '../types';
 import { useUnits, convertWeight } from '../hooks/useUnits';
 import { isSetPR } from '../services/prDetector';
@@ -27,6 +27,8 @@ interface ExerciseCardProps {
   previousWorkout: WorkoutLog | null;
   restTimer: RestTimerDisplay | null;
   onRestDismiss: () => void;
+  machineSetting: string;
+  onSetMachineSetting: (note: string) => void;
 }
 
 export const ExerciseCard = memo(function ExerciseCard({
@@ -44,6 +46,8 @@ export const ExerciseCard = memo(function ExerciseCard({
   previousWorkout,
   restTimer,
   onRestDismiss,
+  machineSetting,
+  onSetMachineSetting,
 }: ExerciseCardProps) {
   const { unit } = useUnits();
   const [showNotes, setShowNotes] = useState(!!exerciseLog.notes);
@@ -105,6 +109,12 @@ export const ExerciseCard = memo(function ExerciseCard({
               {exercise.sets} × {exercise.reps}
               {exercise.perSide ? ' /side' : ''}
             </span>
+            {!isExpanded && machineSetting && (
+              <span className="text-xs text-sanctum-500 flex items-center gap-1 truncate" title={`Setup: ${machineSetting}`}>
+                <Settings size={10} className="flex-shrink-0" aria-hidden="true" />
+                <span className="truncate">{machineSetting}</span>
+              </span>
+            )}
             {!isExpanded && lastExerciseData && !lastExerciseData.skipped && lastExerciseData.sets[0]?.weight != null && (
               <span className="text-xs text-sanctum-400 font-mono">
                 Last: {convertWeight(lastExerciseData.sets[0].weight, unit)}{unit} × {lastExerciseData.sets[0].reps ?? '—'}
@@ -128,6 +138,11 @@ export const ExerciseCard = memo(function ExerciseCard({
       {/* Expanded content */}
       {isExpanded && (
         <div className="px-4 pb-4 animate-fade-in">
+          <MachineSetupRow
+            setting={machineSetting}
+            onSave={onSetMachineSetting}
+            exerciseName={exercise.name}
+          />
           {/* Previous session data */}
           {lastExerciseData && !lastExerciseData.skipped && (
             <div className="mb-4">
@@ -339,5 +354,70 @@ function SetRow({
         </button>
       )}
     </div>
+  );
+}
+
+// --- MachineSetupRow sub-component ---
+
+interface MachineSetupRowProps {
+  setting: string;
+  onSave: (note: string) => void;
+  exerciseName: string;
+}
+
+function MachineSetupRow({ setting, onSave, exerciseName }: MachineSetupRowProps) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(setting);
+
+  const startEdit = () => { setDraft(setting); setEditing(true); };
+  const commit = () => { onSave(draft.trim()); setEditing(false); };
+  const cancel = () => { setDraft(setting); setEditing(false); };
+
+  if (editing) {
+    return (
+      <div className="mb-4 flex items-center gap-2">
+        <Settings size={14} className="text-sanctum-500 flex-shrink-0" aria-hidden="true" />
+        <input
+          type="text"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') commit();
+            if (e.key === 'Escape') cancel();
+          }}
+          placeholder="e.g. seat 4 · back tilt 2"
+          aria-label={`Machine setup for ${exerciseName}`}
+          className="flex-1 bg-sanctum-800 border border-sanctum-700 rounded-lg px-3 py-2 text-sm text-sanctum-200 placeholder:text-sanctum-600 focus:outline-none focus:border-blood-500/50 min-w-0"
+          autoFocus
+        />
+        <button
+          onClick={commit}
+          className="text-xs text-blood-400 border border-blood-800/30 rounded-lg px-3 py-2.5 min-h-[44px] hover:bg-blood-900/20 transition-colors"
+        >
+          Save
+        </button>
+        <button
+          onClick={cancel}
+          className="text-xs text-sanctum-400 border border-sanctum-700 rounded-lg px-3 py-2.5 min-h-[44px] hover:border-sanctum-500 transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      onClick={startEdit}
+      className="mb-4 flex items-center gap-2 text-xs min-h-[44px] py-2 w-full text-left transition-colors hover:text-sanctum-300"
+      aria-label={`Edit machine setup for ${exerciseName}`}
+    >
+      <Settings size={14} className="text-sanctum-500 flex-shrink-0" aria-hidden="true" />
+      {setting ? (
+        <span className="font-mono text-sanctum-300 truncate">Setup: {setting}</span>
+      ) : (
+        <span className="text-sanctum-500">+ Add setup</span>
+      )}
+    </button>
   );
 }

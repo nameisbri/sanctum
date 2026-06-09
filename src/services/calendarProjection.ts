@@ -55,7 +55,7 @@ export interface CalendarProjection {
 
 // --- Constants ---
 
-const DAYS_PER_CYCLE = sanctumProgram.daysPerCycle; // 6
+const DAYS_PER_CYCLE = sanctumProgram.daysPerCycle; // 4
 const DEFAULT_WORKOUTS_PER_WEEK = 5;
 const FREQUENCY_WINDOW_DAYS = 28; // 4 weeks
 const MIN_LOGS_FOR_ESTIMATE = 2;

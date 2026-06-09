@@ -4,11 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { ExerciseCard } from './ExerciseCard';
 import type { Exercise, ExerciseLog } from '../types';
 
-// Mock the program data module to avoid pulling in full program dependencies
-vi.mock('../data/program', () => ({
-  getRestTimerSeconds: () => 180,
-}));
-
 vi.mock('../services/prDetector', () => ({
   isSetPR: () => false,
 }));
@@ -46,6 +41,8 @@ function createDefaultProps(overrides: Partial<Parameters<typeof ExerciseCard>[0
     onReplaceExercise: vi.fn(),
     lastExerciseData: null,
     previousWorkout: null,
+    machineSetting: '',
+    onSetMachineSetting: vi.fn(),
     ...overrides,
   };
 }
@@ -274,6 +271,61 @@ describe('ExerciseCard', () => {
       expect(
         screen.getByText('Incline Barbell Press → Dumbbell Press')
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('machine setup', () => {
+    it('shows "+ Add setup" when no setting and expanded', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true })} />);
+      expect(screen.getByText('+ Add setup')).toBeInTheDocument();
+    });
+
+    it('shows the saved setting when expanded', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4 · back 2' })} />);
+      expect(screen.getByText('Setup: seat 4 · back 2')).toBeInTheDocument();
+    });
+
+    it('shows a collapsed indicator when a setting exists', () => {
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: false, machineSetting: 'seat 4' })} />);
+      expect(screen.getByText('seat 4')).toBeInTheDocument();
+    });
+
+    it('saves an edited setting', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('+ Add setup'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, 'pad low');
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(onSetMachineSetting).toHaveBeenCalledWith('pad low');
+    });
+
+    it('discards changes when Cancel is clicked', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4', onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('Setup: seat 4'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, ' edited');
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      expect(onSetMachineSetting).not.toHaveBeenCalled();
+    });
+
+    it('saves on Enter key', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('+ Add setup'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, 'level 7{Enter}');
+      expect(onSetMachineSetting).toHaveBeenCalledWith('level 7');
+    });
+
+    it('discards on Escape key', async () => {
+      const onSetMachineSetting = vi.fn();
+      render(<ExerciseCard {...createDefaultProps({ isExpanded: true, machineSetting: 'seat 4', onSetMachineSetting })} />);
+      await userEvent.click(screen.getByText('Setup: seat 4'));
+      const input = screen.getByLabelText(/Machine setup for/);
+      await userEvent.type(input, ' edited{Escape}');
+      expect(onSetMachineSetting).not.toHaveBeenCalled();
     });
   });
 });

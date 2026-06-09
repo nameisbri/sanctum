@@ -25,6 +25,8 @@ vi.mock('./contexts/ProgressContext', async () => {
       exportData: vi.fn(),
       importData: vi.fn(),
       resetProgress: vi.fn(),
+      getMachineSetting: vi.fn().mockReturnValue(''),
+      setMachineSetting: vi.fn(),
     }),
   };
 });
@@ -63,7 +65,7 @@ describe('App', () => {
   it('hides BottomNav on workout routes', async () => {
     renderApp('/workout/1');
     await waitFor(() => {
-      expect(screen.getByText('Pull')).toBeInTheDocument();
+      expect(screen.getByText('Upper')).toBeInTheDocument();
     });
     expect(screen.queryByLabelText('Main navigation')).not.toBeInTheDocument();
   });

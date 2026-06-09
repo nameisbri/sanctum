@@ -86,14 +86,12 @@ describe('Dashboard', () => {
     expect(screen.queryByText('Deload')).not.toBeInTheDocument();
   });
 
-  it('renders 6 day cards', () => {
+  it('renders 4 day cards', () => {
     renderDashboard();
     expect(screen.getByText('Day 1')).toBeInTheDocument();
     expect(screen.getByText('Day 2')).toBeInTheDocument();
     expect(screen.getByText('Day 3')).toBeInTheDocument();
     expect(screen.getByText('Day 4')).toBeInTheDocument();
-    expect(screen.getByText('Day 5')).toBeInTheDocument();
-    expect(screen.getByText('Day 6')).toBeInTheDocument();
   });
 
   it('shows correct total sessions count', () => {
@@ -108,9 +106,9 @@ describe('Dashboard', () => {
     expect(totalEl.textContent).toContain('2');
   });
 
-  it('shows 0 of 6 this cycle when no workouts completed for current cycle', () => {
+  it('shows 0 of 4 this cycle when no workouts completed for current cycle', () => {
     renderDashboard();
-    const cycleEl = screen.getByText(/of 6 this cycle/);
+    const cycleEl = screen.getByText(/of 4 this cycle/);
     expect(cycleEl.textContent).toContain('0');
   });
 
@@ -141,6 +139,6 @@ describe('Dashboard', () => {
     // First button is Day 1 card (deload button not rendered by default)
     await userEvent.click(buttons[0]);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText(/Day 1 — Pull/)).toBeInTheDocument();
+    expect(screen.getByText(/Day 1 — Upper/)).toBeInTheDocument();
   });
 });

@@ -68,6 +68,7 @@ export interface UserProgress {
   isDeloadWeek: boolean;
   workoutLogs: WorkoutLog[];
   restDays: string[];
+  machineSettings: Record<string, string>; // exerciseName -> free-text setup note
 }
 
 // UI State types
