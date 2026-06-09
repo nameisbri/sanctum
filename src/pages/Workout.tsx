@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Pause, Play, RotateCcw } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
-import { getExercisesForDay, getWorkoutDay, getRestTimerSeconds } from '../data/program';
+import { getExercisesForDay, getWorkoutDay, getRestSecondsForExercise } from '../data/program';
 import { ExerciseLog, SetLog, WorkoutLog, RestTimerState } from '../types';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { WorkoutSummary } from '../components/WorkoutSummary';
@@ -200,7 +200,7 @@ export function Workout() {
 
     if (willComplete) {
       const exercise = exercises[exerciseIndex];
-      const duration = exercise ? getRestTimerSeconds(exercise.category) : 90;
+      const duration = exercise ? getRestSecondsForExercise(exercise) : 90;
       setRestTimer({
         exerciseIndex,
         setIndex,
