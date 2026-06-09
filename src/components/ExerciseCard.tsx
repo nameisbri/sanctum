@@ -141,7 +141,7 @@ export const ExerciseCard = memo(function ExerciseCard({
           <MachineSetupRow
             setting={machineSetting}
             onSave={onSetMachineSetting}
-            exerciseName={displayName}
+            exerciseName={exercise.name}
           />
           {/* Previous session data */}
           {lastExerciseData && !lastExerciseData.skipped && (

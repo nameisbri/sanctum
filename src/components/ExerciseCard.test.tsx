@@ -4,11 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { ExerciseCard } from './ExerciseCard';
 import type { Exercise, ExerciseLog } from '../types';
 
-// Mock the program data module to avoid pulling in full program dependencies
-vi.mock('../data/program', () => ({
-  getRestTimerSeconds: () => 180,
-}));
-
 vi.mock('../services/prDetector', () => ({
   isSetPR: () => false,
 }));
