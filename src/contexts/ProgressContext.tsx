@@ -13,6 +13,7 @@ const DEFAULT_PROGRESS: UserProgress = {
   isDeloadWeek: false,
   workoutLogs: [],
   restDays: [],
+  machineSettings: {},
 };
 
 function loadProgress(): UserProgress {
@@ -48,6 +49,8 @@ interface ProgressContextType {
   getCycleNumbers: () => number[];
   addRestDay: (date: string) => void;
   removeRestDay: (date: string) => void;
+  getMachineSetting: (exerciseName: string) => string;
+  setMachineSetting: (exerciseName: string, note: string) => void;
   exportData: () => void;
   importData: (jsonData: string) => boolean;
   resetProgress: () => void;
@@ -145,6 +148,23 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const getMachineSetting = useCallback((exerciseName: string): string => {
+    return progress.machineSettings?.[exerciseName] ?? '';
+  }, [progress.machineSettings]);
+
+  const setMachineSetting = useCallback((exerciseName: string, note: string) => {
+    setProgress(prev => {
+      const trimmed = note.trim();
+      const next = { ...(prev.machineSettings ?? {}) };
+      if (trimmed) {
+        next[exerciseName] = trimmed;
+      } else {
+        delete next[exerciseName];
+      }
+      return { ...prev, machineSettings: next };
+    });
+  }, []);
+
   const getLogsForCycle = useCallback((cycle: number): WorkoutLog[] => {
     return progress.workoutLogs
       .filter(log => log.cycle === cycle)
@@ -208,6 +228,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       endDeload,
       addRestDay,
       removeRestDay,
+      getMachineSetting,
+      setMachineSetting,
       getLogsForCycle,
       getCycleNumbers,
       exportData,

@@ -272,4 +272,47 @@ describe('ProgressContext', () => {
     const { result } = renderHook(() => useProgress(), { wrapper });
     expect(result.current.progress.restDays).toEqual([]);
   });
+
+  describe('machine settings', () => {
+    it('returns empty string for an unset machine', () => {
+      const { result } = renderHook(() => useProgress(), { wrapper });
+      expect(result.current.getMachineSetting('Pec Fly Machine')).toBe('');
+    });
+
+    it('saves and retrieves a setting by exercise name', () => {
+      const { result } = renderHook(() => useProgress(), { wrapper });
+      act(() => {
+        result.current.setMachineSetting('Pec Fly Machine', 'seat 4 · back tilt 2');
+      });
+      expect(result.current.getMachineSetting('Pec Fly Machine')).toBe('seat 4 · back tilt 2');
+    });
+
+    it('trims whitespace when saving', () => {
+      const { result } = renderHook(() => useProgress(), { wrapper });
+      act(() => {
+        result.current.setMachineSetting('Leg Extensions', '  pad low  ');
+      });
+      expect(result.current.getMachineSetting('Leg Extensions')).toBe('pad low');
+    });
+
+    it('deletes the key when saving an empty/whitespace note', () => {
+      const { result } = renderHook(() => useProgress(), { wrapper });
+      act(() => {
+        result.current.setMachineSetting('Hack Squat', 'depth 3');
+      });
+      act(() => {
+        result.current.setMachineSetting('Hack Squat', '   ');
+      });
+      expect(result.current.getMachineSetting('Hack Squat')).toBe('');
+      expect(result.current.progress.machineSettings).not.toHaveProperty('Hack Squat');
+    });
+
+    it('shares a setting across all days by name', () => {
+      const { result } = renderHook(() => useProgress(), { wrapper });
+      act(() => {
+        result.current.setMachineSetting('Ab Crunch Machine', 'level 5');
+      });
+      expect(result.current.getMachineSetting('Ab Crunch Machine')).toBe('level 5');
+    });
+  });
 });
