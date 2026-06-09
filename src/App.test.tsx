@@ -25,6 +25,8 @@ vi.mock('./contexts/ProgressContext', async () => {
       exportData: vi.fn(),
       importData: vi.fn(),
       resetProgress: vi.fn(),
+      getMachineSetting: vi.fn().mockReturnValue(''),
+      setMachineSetting: vi.fn(),
     }),
   };
 });

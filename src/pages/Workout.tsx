@@ -20,7 +20,7 @@ import { useRestTimer } from '../hooks/useRestTimer';
 export function Workout() {
   const { dayNumber } = useParams<{ dayNumber: string }>();
   const navigate = useNavigate();
-  const { progress, addWorkoutLog, getLastWorkoutForDay } = useProgress();
+  const { progress, addWorkoutLog, getLastWorkoutForDay, getMachineSetting, setMachineSetting } = useProgress();
   const { currentCycle } = progress;
 
   const dayNum = parseInt(dayNumber || '1', 10);
@@ -426,8 +426,8 @@ export function Workout() {
                   : null
               }
               onRestDismiss={handleRestDismiss}
-              machineSetting=""
-              onSetMachineSetting={() => {}}
+              machineSetting={getMachineSetting(exercise.name)}
+              onSetMachineSetting={(note) => setMachineSetting(exercise.name, note)}
             />
           );
         })}
