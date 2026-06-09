@@ -133,11 +133,11 @@ describe('projectFutureDays', () => {
     const result = projectFutureDays(start, 1, 4, 1.4, 8);
 
     expect(result.length).toBe(8);
-    // Should cycle through days 4,5,6,1,2,3,4,5
-    expect(result.map(r => r.dayNumber)).toEqual([4, 5, 6, 1, 2, 3, 4, 5]);
-    // Cycle should increment after day 6
+    // Should cycle through days 4,1,2,3,4,1,2,3
+    expect(result.map(r => r.dayNumber)).toEqual([4, 1, 2, 3, 4, 1, 2, 3]);
+    // Cycle should increment after day 4
     expect(result[0].cycle).toBe(1);
-    expect(result[3].cycle).toBe(2); // After day 6 → cycle 2
+    expect(result[1].cycle).toBe(2); // After day 4 → cycle 2
   });
 
   it('spaces dates by avgDaysBetween', () => {
@@ -269,7 +269,7 @@ describe('buildCalendarProjection', () => {
 
     expect(result.nextWorkout).toBeDefined();
     expect(result.nextWorkout!.dayNumber).toBe(1);
-    expect(result.nextWorkout!.dayName).toBe('Pull');
+    expect(result.nextWorkout!.dayName).toBe('Upper');
   });
 
   it('handles currently in deload week', () => {

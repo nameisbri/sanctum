@@ -64,7 +64,7 @@ export function Dashboard() {
           </span>
           <span className="text-sanctum-600">&middot;</span>
           <span className="text-sanctum-400">
-            <span className="text-sanctum-300 font-medium">{completedThisCycle}</span> of 6 this cycle
+            <span className="text-sanctum-300 font-medium">{completedThisCycle}</span> of {sanctumProgram.daysPerCycle} this cycle
           </span>
           <span className="text-sanctum-600">&middot;</span>
           <span className="text-sanctum-400">

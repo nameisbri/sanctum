@@ -51,16 +51,16 @@ describe('WorkoutPreview', () => {
 
   it('renders day name and exercises for Day 1', () => {
     renderPreview(1);
-    expect(screen.getByText(/Day 1 — Pull/)).toBeInTheDocument();
-    expect(screen.getByText('ISO High Row')).toBeInTheDocument();
-    expect(screen.getByText('Bayesian Curls')).toBeInTheDocument();
+    expect(screen.getByText(/Day 1 — Upper/)).toBeInTheDocument();
+    expect(screen.getByText('Incline Machine Press')).toBeInTheDocument();
+    expect(screen.getByText('Weighted Dips')).toBeInTheDocument();
   });
 
   it('renders all exercises for the day', () => {
     renderPreview(1);
-    // Day 1 has 8 exercises
+    // Day 1 (Upper) has 7 exercises
     const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(8);
+    expect(items).toHaveLength(7);
   });
 
   it('shows category badges', () => {
@@ -73,18 +73,13 @@ describe('WorkoutPreview', () => {
 
   it('shows sets and reps', () => {
     renderPreview(1);
-    const setsReps = screen.getAllByText(/2 × 6-12/);
+    const setsReps = screen.getAllByText(/2 × 5-10/);
     expect(setsReps.length).toBeGreaterThan(0);
   });
 
   it('shows /side indicator for perSide exercises', () => {
-    renderPreview(4); // Day 4 (Chest/Back) has Single Arm Cable Row with perSide
-    expect(screen.getByText(/\/side/)).toBeInTheDocument();
-  });
-
-  it('shows exercise notes when present', () => {
-    renderPreview(5); // Day 5 (Shoulders/Arms) has 21s Ez Bar Bicep Curl with notes
-    expect(screen.getByText('7 bottom half + 7 top half + 7 full ROM')).toBeInTheDocument();
+    renderPreview(4); // Day 4 (Pull) has Single Arm Lat Pulldown with perSide
+    expect(screen.getAllByText(/\/side/).length).toBeGreaterThan(0);
   });
 
   it('shows "Start Workout" by default', () => {
@@ -102,7 +97,7 @@ describe('WorkoutPreview', () => {
     renderPreview(1);
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveAttribute('aria-modal', 'true');
-    expect(dialog).toHaveAttribute('aria-label', 'Pull preview');
+    expect(dialog).toHaveAttribute('aria-label', 'Upper preview');
   });
 
   it('calls onClose when backdrop is clicked', async () => {
@@ -139,11 +134,11 @@ describe('WorkoutPreview', () => {
         date: '2026-02-06',
         cycle: 1,
         dayNumber: 1,
-        dayName: 'Pull',
+        dayName: 'Upper',
         completed: true,
         exercises: [
           {
-            exerciseName: 'ISO High Row',
+            exerciseName: 'Incline Machine Press',
             sets: [
               { setNumber: 1, weight: 135, reps: 10, completed: true },
               { setNumber: 2, weight: 135, reps: 8, completed: true },
