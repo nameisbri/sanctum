@@ -125,3 +125,23 @@ export function getRestTimerSeconds(category: Exercise['category']): number {
       return 90;
   }
 }
+
+/**
+ * Parse a human rest string like '3 min' or '90 sec' into seconds.
+ * Returns null when the string can't be parsed.
+ */
+export function parseRestToSeconds(rest: string): number | null {
+  const match = rest.trim().match(/^(\d+(?:\.\d+)?)\s*(min|sec)/i);
+  if (!match) return null;
+  const value = parseFloat(match[1]);
+  return match[2].toLowerCase() === 'min' ? Math.round(value * 60) : Math.round(value);
+}
+
+/**
+ * Rest seconds for an exercise: prefer its own `rest` field, fall back to
+ * the category-based default.
+ */
+export function getRestSecondsForExercise(exercise: Exercise): number {
+  const parsed = parseRestToSeconds(exercise.rest);
+  return parsed ?? getRestTimerSeconds(exercise.category);
+}

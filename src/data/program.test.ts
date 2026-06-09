@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { sanctumProgram, getExercisesForDay, getWorkoutDay, getRestTimerSeconds } from './program';
+import { sanctumProgram, getExercisesForDay, getWorkoutDay, getRestTimerSeconds, parseRestToSeconds, getRestSecondsForExercise } from './program';
+import type { Exercise } from '../types';
 
 describe('sanctumProgram', () => {
   it('has 6 workout days', () => {
@@ -127,5 +128,35 @@ describe('getRestTimerSeconds', () => {
 
   it('returns 90 for abs', () => {
     expect(getRestTimerSeconds('abs')).toBe(90);
+  });
+});
+
+describe('parseRestToSeconds', () => {
+  it('parses minutes', () => {
+    expect(parseRestToSeconds('3 min')).toBe(180);
+    expect(parseRestToSeconds('2 min')).toBe(120);
+  });
+  it('parses seconds', () => {
+    expect(parseRestToSeconds('90 sec')).toBe(90);
+  });
+  it('is whitespace/case tolerant', () => {
+    expect(parseRestToSeconds('  3 MIN ')).toBe(180);
+  });
+  it('returns null for unparseable input', () => {
+    expect(parseRestToSeconds('whenever')).toBeNull();
+    expect(parseRestToSeconds('')).toBeNull();
+  });
+});
+
+describe('getRestSecondsForExercise', () => {
+  const base: Exercise = {
+    order: 1, name: 'X', category: 'biceps', sets: 2, reps: '5-10', rest: '3 min', notes: '',
+  };
+  it('uses the parsed rest field when valid', () => {
+    expect(getRestSecondsForExercise({ ...base, rest: '3 min' })).toBe(180);
+  });
+  it('falls back to the category map when rest is unparseable', () => {
+    // biceps category -> 90s fallback
+    expect(getRestSecondsForExercise({ ...base, rest: 'n/a' })).toBe(90);
   });
 });
