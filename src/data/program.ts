@@ -28,7 +28,7 @@ export const sanctumProgram: Program = {
         { order: 2, name: 'Seated Leg Curls', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
         { order: 3, name: 'Pendulum Squats', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
         { order: 4, name: '45 Degree Extensions', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
-        { order: 5, name: 'ADduction Machine', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
+        { order: 5, name: 'Adduction Machine', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
         { order: 6, name: 'Standing Calf Press', category: 'legs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
         { order: 7, name: 'Ab Crunch Machine', category: 'abs', sets: 2, reps: '5-10', rest: '3 min', notes: '' },
       ],
