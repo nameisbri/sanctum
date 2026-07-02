@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
 import { WorkoutLog, ExerciseLog } from '../types';
 import { calculateWorkoutVolume, getCurrentCycleVolume } from '../utils/volumeCalculator';
-import { useUnits, formatVolumeWithUnit, formatWeight } from '../hooks/useUnits';
+import { formatVolumeWithUnit, formatWeight } from '../hooks/useUnits';
 import { formatRelativeDate } from '../utils/dateFormatter';
 import { formatDuration } from '../utils/timeFormatter';
 import { findPreviousWorkout, isSetPR } from '../services/prDetector';
@@ -12,7 +12,6 @@ import { CATEGORY_BADGE_COLORS } from '../constants/categoryColors';
 
 export function History() {
   const { progress } = useProgress();
-  const { unit } = useUnits();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   // Escape key collapses expanded card
@@ -55,13 +54,13 @@ export function History() {
           <div className="flex-1 bg-sanctum-900 border border-sanctum-700 rounded-xl p-4">
             <p className="text-xs text-sanctum-400 uppercase tracking-widest mb-1">This Cycle</p>
             <p className="text-xl font-bold text-metal-gold font-mono">
-              {formatVolumeWithUnit(cycleVolume.totalVolume, unit)}
+              {formatVolumeWithUnit(cycleVolume.totalVolume)}
             </p>
           </div>
           <div className="flex-1 bg-sanctum-900 border border-sanctum-700 rounded-xl p-4">
             <p className="text-xs text-sanctum-400 uppercase tracking-widest mb-1">All Time</p>
             <p className="text-xl font-bold text-metal-gold font-mono">
-              {formatVolumeWithUnit(allTimeVolume, unit)}
+              {formatVolumeWithUnit(allTimeVolume)}
             </p>
           </div>
         </div>
@@ -102,7 +101,7 @@ export function History() {
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="text-lg font-bold text-metal-gold font-mono">
-                        {formatVolumeWithUnit(volume, unit)}
+                        {formatVolumeWithUnit(volume)}
                       </span>
                       {log.duration != null && log.duration > 0 && (
                         <span className="text-sm text-sanctum-400">
@@ -131,7 +130,6 @@ export function History() {
                         key={i}
                         exercise={exercise}
                         previousWorkout={previousWorkout}
-                        unit={unit}
                       />
                     ))}
                   </div>
@@ -150,10 +148,9 @@ export function History() {
 interface ExerciseHistoryItemProps {
   exercise: ExerciseLog;
   previousWorkout: WorkoutLog | null;
-  unit: import('../hooks/useUnits').WeightUnit;
 }
 
-function ExerciseHistoryItem({ exercise, previousWorkout, unit }: ExerciseHistoryItemProps) {
+function ExerciseHistoryItem({ exercise, previousWorkout }: ExerciseHistoryItemProps) {
   const displayName = exercise.replacedWith
     ? `${exercise.exerciseName} → ${exercise.replacedWith}`
     : exercise.exerciseName;
@@ -198,7 +195,7 @@ function ExerciseHistoryItem({ exercise, previousWorkout, unit }: ExerciseHistor
                   : 'text-sanctum-300 bg-sanctum-800 border-sanctum-700'
               }`}
             >
-              {formatWeight(set.weight ?? 0, unit)} × {set.reps}
+              {formatWeight(set.weight ?? 0)} × {set.reps}
               {pr && <span className="ml-1 text-metal-gold">★</span>}
             </span>
           );

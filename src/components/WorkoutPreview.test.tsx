@@ -19,8 +19,7 @@ vi.mock('../services/workoutStateManager', () => ({
 }));
 
 vi.mock('../hooks/useUnits', () => ({
-  useUnits: () => ({ unit: 'lb' as const, setUnit: vi.fn() }),
-  formatWeight: (lbs: number, unit: string) => `${lbs} ${unit}`,
+  formatWeight: (kg: number) => `${kg} kg`,
 }));
 
 import { useProgress } from '../contexts/ProgressContext';
@@ -153,6 +152,6 @@ describe('WorkoutPreview', () => {
         <WorkoutPreview dayNumber={1} onClose={vi.fn()} />
       </MemoryRouter>
     );
-    expect(screen.getByText('Last: 135 lb \u00d7 8')).toBeInTheDocument();
+    expect(screen.getByText('Last: 135 kg \u00d7 8')).toBeInTheDocument();
   });
 });

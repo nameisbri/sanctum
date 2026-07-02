@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { getWorkoutDay } from '../data/program';
 import { hasActiveWorkout } from '../services/workoutStateManager';
 import { useProgress } from '../contexts/ProgressContext';
-import { useUnits, formatWeight } from '../hooks/useUnits';
+import { formatWeight } from '../hooks/useUnits';
 import { CATEGORY_BADGE_COLORS } from '../constants/categoryColors';
 
 interface WorkoutPreviewProps {
@@ -15,7 +15,6 @@ interface WorkoutPreviewProps {
 export function WorkoutPreview({ dayNumber, onClose }: WorkoutPreviewProps) {
   const navigate = useNavigate();
   const { getLastWorkoutForDay } = useProgress();
-  const { unit } = useUnits();
 
   const day = getWorkoutDay(dayNumber);
   const isResume = hasActiveWorkout(dayNumber);
@@ -44,7 +43,7 @@ export function WorkoutPreview({ dayNumber, onClose }: WorkoutPreviewProps) {
     const completedSets = exerciseLog.sets.filter(s => s.completed && s.weight !== null && s.reps !== null);
     if (completedSets.length === 0) return null;
     const last = completedSets[completedSets.length - 1];
-    return `${formatWeight(last.weight!, unit)} × ${last.reps}`;
+    return `${formatWeight(last.weight!)} × ${last.reps}`;
   }
 
   return (

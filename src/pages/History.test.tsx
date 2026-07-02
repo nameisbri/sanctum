@@ -104,7 +104,7 @@ describe('History', () => {
     setupMock([makeWorkout({ totalVolume: 5000 })]);
     renderHistory();
     expect(screen.getByText('Chest/Back')).toBeInTheDocument();
-    expect(screen.getByText('5,000 lb')).toBeInTheDocument();
+    expect(screen.getByText('5,000 kg')).toBeInTheDocument();
   });
 
   it('renders duration on workout card', () => {
@@ -149,8 +149,8 @@ describe('History', () => {
     ];
     setupMock([makeWorkout({ totalVolume: undefined, exercises })]);
     renderHistory();
-    // 1,800 lb appears in volume header and on the card — just verify it's present
-    const matches = screen.getAllByText('1,800 lb');
+    // 1,800 kg appears in volume header and on the card — just verify it's present
+    const matches = screen.getAllByText('1,800 kg');
     expect(matches.length).toBeGreaterThanOrEqual(1);
   });
 
@@ -267,7 +267,7 @@ describe('History', () => {
       renderHistory();
 
       await user.click(screen.getByRole('button'));
-      expect(await screen.findByText(/135 lb × 8/)).toBeInTheDocument();
+      expect(await screen.findByText(/135 kg × 8/)).toBeInTheDocument();
     });
   });
 
@@ -324,7 +324,7 @@ describe('History', () => {
 
       await user.click(screen.getByRole('button'));
       // Wait for expand to complete, then check no PR star
-      await screen.findByText(/200 lb × 10/);
+      await screen.findByText(/200 kg × 10/);
       expect(screen.queryByText('★')).not.toBeInTheDocument();
     });
   });

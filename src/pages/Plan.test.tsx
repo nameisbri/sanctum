@@ -14,9 +14,8 @@ vi.mock('../hooks/useCalendarProjection', () => ({
 }));
 
 vi.mock('../hooks/useUnits', () => ({
-  useUnits: () => ({ unit: 'lb' as const, setUnit: vi.fn() }),
-  formatWeight: (lbs: number, unit: string) => `${lbs} ${unit}`,
-  formatVolumeWithUnit: (vol: number) => `${vol} lb`,
+  formatWeight: (kg: number) => `${kg} kg`,
+  formatVolumeWithUnit: (vol: number) => `${vol} kg`,
 }));
 
 import { useProgress } from '../contexts/ProgressContext';

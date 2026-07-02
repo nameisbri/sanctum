@@ -64,7 +64,7 @@ export function getCurrentCycleVolume(workouts: WorkoutLog[], cycle: number): Vo
 
 export function formatVolume(volume: number): string {
   if (volume >= 10000) {
-    return `${(volume / 1000).toFixed(1)}k lb`;
+    return `${(volume / 1000).toFixed(1)}k kg`;
   }
-  return `${volume.toLocaleString()} lb`;
+  return `${volume.toLocaleString()} kg`;
 }

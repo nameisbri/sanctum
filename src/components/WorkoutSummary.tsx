@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ExerciseLog, WorkoutLog } from '../types';
 import { calculateTotalVolume } from '../utils/volumeCalculator';
-import { useUnits, formatVolumeWithUnit } from '../hooks/useUnits';
+import { formatVolumeWithUnit } from '../hooks/useUnits';
 import { isSetPR } from '../services/prDetector';
 import { formatDuration } from '../utils/timeFormatter';
 
@@ -33,7 +33,6 @@ export function WorkoutSummary({
   onSave,
   previousWorkout,
 }: WorkoutSummaryProps) {
-  const { unit } = useUnits();
   const closingLine = useMemo(
     () => closingLines[Math.floor(Math.random() * closingLines.length)],
     []
@@ -80,7 +79,7 @@ export function WorkoutSummary({
               Volume
             </p>
             <p className="text-3xl font-bold text-metal-gold font-mono">
-              {formatVolumeWithUnit(totalVolume, unit)}
+              {formatVolumeWithUnit(totalVolume)}
             </p>
           </div>
 

@@ -1,7 +1,6 @@
 import { useState, memo } from 'react';
 import { ChevronDown, ChevronUp, MessageSquare, Settings } from 'lucide-react';
 import { Exercise, ExerciseLog, SetLog, WorkoutLog } from '../types';
-import { useUnits, convertWeight } from '../hooks/useUnits';
 import { isSetPR } from '../services/prDetector';
 import { CATEGORY_BADGE_COLORS } from '../constants/categoryColors';
 
@@ -49,7 +48,6 @@ export const ExerciseCard = memo(function ExerciseCard({
   machineSetting,
   onSetMachineSetting,
 }: ExerciseCardProps) {
-  const { unit } = useUnits();
   const [showNotes, setShowNotes] = useState(!!exerciseLog.notes);
   const [showReplace, setShowReplace] = useState(false);
   const [replaceName, setReplaceName] = useState('');
@@ -117,7 +115,7 @@ export const ExerciseCard = memo(function ExerciseCard({
             )}
             {!isExpanded && lastExerciseData && !lastExerciseData.skipped && lastExerciseData.sets[0]?.weight != null && (
               <span className="text-xs text-sanctum-400 font-mono">
-                Last: {convertWeight(lastExerciseData.sets[0].weight, unit)}{unit} × {lastExerciseData.sets[0].reps ?? '—'}
+                Last: {lastExerciseData.sets[0].weight} kg × {lastExerciseData.sets[0].reps ?? '—'}
               </span>
             )}
           </div>
@@ -153,7 +151,7 @@ export const ExerciseCard = memo(function ExerciseCard({
                     key={i}
                     className="text-xs text-sanctum-400 font-mono bg-sanctum-850 px-2 py-1 rounded border border-sanctum-700"
                   >
-                    {set.weight != null ? convertWeight(set.weight, unit) : '—'} {unit} × {set.reps ?? '—'}
+                    {set.weight != null ? set.weight : '—'} kg × {set.reps ?? '—'}
                   </span>
                 ))}
               </div>
@@ -277,7 +275,6 @@ function SetRow({
   restDisplay,
   onRestDismiss,
 }: SetRowProps) {
-  const { unit } = useUnits();
   const isPR = isSetPR(set, exerciseName, previousWorkout);
 
   return (
@@ -301,8 +298,8 @@ function SetRow({
           onChange={(e) => onUpdateSet(exerciseIndex, setIndex, {
             weight: e.target.value ? parseFloat(e.target.value) : null,
           })}
-          placeholder={lastSetData?.weight ? `${convertWeight(lastSetData.weight, unit)}` : unit}
-          aria-label={`Set ${set.setNumber} weight in ${unit}`}
+          placeholder={lastSetData?.weight ? `${lastSetData.weight}` : 'kg'}
+          aria-label={`Set ${set.setNumber} weight in kg`}
           className="flex-1 bg-sanctum-800 border border-sanctum-700 rounded-lg px-3 py-2.5 text-center text-sanctum-100 font-mono text-sm placeholder:text-sanctum-600 focus:outline-none focus:border-blood-500/50 transition-colors min-w-0"
         />
 

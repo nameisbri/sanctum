@@ -13,10 +13,6 @@ vi.mock('../contexts/ProgressContext', () => ({
   }),
 }));
 
-vi.mock('../hooks/useUnits', () => ({
-  useUnits: () => ({ unit: 'lb' as const, setUnit: vi.fn() }),
-}));
-
 describe('Settings', () => {
   it('renders "How to use Sanctum" button', () => {
     render(<Settings />);

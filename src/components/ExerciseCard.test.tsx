@@ -249,8 +249,8 @@ describe('ExerciseCard', () => {
       );
 
       expect(screen.getByText('Previous')).toBeInTheDocument();
-      expect(screen.getByText('135 lb × 10')).toBeInTheDocument();
-      expect(screen.getByText('135 lb × 8')).toBeInTheDocument();
+      expect(screen.getByText('135 kg × 10')).toBeInTheDocument();
+      expect(screen.getByText('135 kg × 8')).toBeInTheDocument();
     });
   });
 

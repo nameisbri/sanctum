@@ -13,8 +13,7 @@ vi.mock('../services/workoutStateManager', () => ({
 }));
 
 vi.mock('../hooks/useUnits', () => ({
-  useUnits: () => ({ unit: 'lb' as const, setUnit: vi.fn() }),
-  formatWeight: (lbs: number, unit: string) => `${lbs} ${unit}`,
+  formatWeight: (kg: number) => `${kg} kg`,
 }));
 
 import { useProgress } from '../contexts/ProgressContext';

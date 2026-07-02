@@ -1,11 +1,9 @@
 import { useState, useRef } from 'react';
 import { useProgress } from '../contexts/ProgressContext';
-import { useUnits } from '../hooks/useUnits';
 import { TutorialSheet } from '../components/TutorialSheet';
 
 export function Settings() {
   const { progress, updateDeloadInterval, exportData, importData, resetProgress } = useProgress();
-  const { unit, setUnit } = useUnits();
 
   const [showTutorial, setShowTutorial] = useState(false);
   const [importConfirm, setImportConfirm] = useState(false);
@@ -74,28 +72,6 @@ export function Settings() {
           >
             How to use Sanctum
           </button>
-        </div>
-
-        <div className="border-t border-sanctum-700 my-4" />
-
-        {/* Units */}
-        <div className="bg-sanctum-900 border border-sanctum-700 rounded-xl p-4">
-          <p className="text-sm text-sanctum-200 mb-3">Units</p>
-          <div className="flex gap-2">
-            {(['lb', 'kg'] as const).map((u) => (
-              <button
-                key={u}
-                onClick={() => setUnit(u)}
-                className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                  unit === u
-                    ? 'bg-blood-500 text-white'
-                    : 'bg-sanctum-800 text-sanctum-400 border border-sanctum-700 hover:border-sanctum-500'
-                }`}
-              >
-                {u}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="border-t border-sanctum-700 my-4" />

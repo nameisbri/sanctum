@@ -148,14 +148,14 @@ describe('getCurrentCycleVolume', () => {
 
 describe('formatVolume', () => {
   it('formats small volumes with commas', () => {
-    expect(formatVolume(8450)).toBe('8,450 lb');
+    expect(formatVolume(8450)).toBe('8,450 kg');
   });
 
   it('formats large volumes with k suffix', () => {
-    expect(formatVolume(42500)).toBe('42.5k lb');
+    expect(formatVolume(42500)).toBe('42.5k kg');
   });
 
   it('formats zero', () => {
-    expect(formatVolume(0)).toBe('0 lb');
+    expect(formatVolume(0)).toBe('0 kg');
   });
 });

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { WorkoutLog } from '../types';
-import { useUnits, formatWeight, formatVolumeWithUnit } from '../hooks/useUnits';
+import { formatWeight, formatVolumeWithUnit } from '../hooks/useUnits';
 
 interface WorkoutLogPreviewProps {
   log: WorkoutLog;
@@ -22,7 +22,6 @@ function formatDate(dateStr: string): string {
 }
 
 export function WorkoutLogPreview({ log, onClose }: WorkoutLogPreviewProps) {
-  const { unit } = useUnits();
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -72,7 +71,7 @@ export function WorkoutLogPreview({ log, onClose }: WorkoutLogPreviewProps) {
         {/* Stats row */}
         <div className="flex gap-4 px-5 pb-3 text-xs text-sanctum-400">
           {log.totalVolume != null && log.totalVolume > 0 && (
-            <span>Vol: <span className="text-sanctum-300">{formatVolumeWithUnit(log.totalVolume, unit)}</span></span>
+            <span>Vol: <span className="text-sanctum-300">{formatVolumeWithUnit(log.totalVolume)}</span></span>
           )}
           {log.duration != null && log.duration > 0 && (
             <span>Duration: <span className="text-sanctum-300">{formatDuration(log.duration)}</span></span>
@@ -100,7 +99,7 @@ export function WorkoutLogPreview({ log, onClose }: WorkoutLogPreviewProps) {
                     <div className="flex flex-wrap gap-x-3 mt-0.5">
                       {ex.sets.filter(s => s.completed).map((set, si) => (
                         <span key={si} className="text-sanctum-400 text-xs">
-                          {set.weight != null ? formatWeight(set.weight, unit) : '—'} × {set.reps ?? '—'}
+                          {set.weight != null ? formatWeight(set.weight) : '—'} × {set.reps ?? '—'}
                         </span>
                       ))}
                     </div>

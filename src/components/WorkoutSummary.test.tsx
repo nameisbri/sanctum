@@ -55,7 +55,7 @@ describe('WorkoutSummary', () => {
     renderSummary();
 
     const expectedVolume = calculateTotalVolume(mockExerciseLogs);
-    const expectedText = formatVolumeWithUnit(expectedVolume, 'lb');
+    const expectedText = formatVolumeWithUnit(expectedVolume);
 
     expect(screen.getByText(expectedText)).toBeInTheDocument();
   });
